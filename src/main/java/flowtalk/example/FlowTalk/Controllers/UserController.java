@@ -44,9 +44,9 @@ public class UserController {
         return userService.getUserByUserName(userName) == null;
     }
 
-    @GetMapping("/by/phoneNumber")
-    public boolean getUserByPhoneNumber(@RequestParam String phoneNumber) {
-        return userService.getUserByPhoneNumber(phoneNumber) == null;
+    @GetMapping("/by/email")
+    public boolean getUserByEmail(@RequestParam String email) {
+        return userService.getUserByEmail(email) == null;
     }
 
 }

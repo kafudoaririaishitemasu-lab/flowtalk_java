@@ -7,6 +7,7 @@ import flowtalk.example.FlowTalk.Models.User;
 import flowtalk.example.FlowTalk.Repositories.UserRepository;
 import flowtalk.example.FlowTalk.Services.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.cache.annotation.Cacheable;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -19,23 +20,24 @@ public class UserServiceImpl implements UserService {
 
     @Override
     public User createUser(UserCreateRequest userCreateRequest) {
-        String MOBILE_NUMBER_REGEX = "^[1-9][0-9]{9}$";
-        if (!userCreateRequest.getPhoneNumber().matches(MOBILE_NUMBER_REGEX)) {
-            throw new ApplicationException("Wrong Phone Number");
+        String EMAIL_REGEX = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$";
+        if (!userCreateRequest.getEmail().matches(EMAIL_REGEX)) {
+            throw new ApplicationException("Wrong E-mail Number");
         }
         if (getUserByUserName(userCreateRequest.getUserName()) != null) {
             throw new ApplicationException("userName already exists");
         }
-        if (getUserByPhoneNumber(userCreateRequest.getPhoneNumber()) != null) {
-            throw new ApplicationException("Phone Number already exists");
+        if (getUserByEmail(userCreateRequest.getEmail()) != null) {
+            throw new ApplicationException("E-mail already exists");
         }
         User user = new User();
         user.setUserName(userCreateRequest.getUserName());
-        user.setPhoneNumber(userCreateRequest.getPhoneNumber());
+        user.setEmail(userCreateRequest.getEmail());
         user.setPassword(userCreateRequest.getPassword());
         return userRepository.save(user);
     }
 
+    @Cacheable(value = "users", key = "#userId")
     @Override
     public User getUserByUserId(String userId) {
         return userRepository.findByUserId(userId);
@@ -47,8 +49,8 @@ public class UserServiceImpl implements UserService {
     }
 
     @Override
-    public User getUserByPhoneNumber(String phoneNumber) {
-        return userRepository.findByPhoneNumber(phoneNumber);
+    public User getUserByEmail(String email) {
+        return userRepository.findByEmail(email);
     }
 
     @Override

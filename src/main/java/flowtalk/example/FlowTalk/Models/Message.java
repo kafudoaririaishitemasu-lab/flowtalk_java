@@ -23,6 +23,6 @@ public class Message {
     private String senderId;
     private String receiverId;
     private String chatId;
-    private String sendingTime;
+    private LocalTime sendingTime;
     private LocalDate sendingDate;
 }

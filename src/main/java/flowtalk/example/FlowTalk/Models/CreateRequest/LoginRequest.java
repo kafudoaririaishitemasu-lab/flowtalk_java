@@ -8,6 +8,6 @@ import lombok.Setter;
 @Setter
 @AllArgsConstructor
 public class LoginRequest {
-    private String userNameOrPhone;
+    private String userNameOrEmail;
     private String password;
 }

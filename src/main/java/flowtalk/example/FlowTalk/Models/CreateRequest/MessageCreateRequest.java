@@ -14,6 +14,4 @@ public class MessageCreateRequest {
     private String senderId;
     private String receiverId;
     private String content;
-    private String sendingTime;
-    private LocalDate sendingDate;
 }

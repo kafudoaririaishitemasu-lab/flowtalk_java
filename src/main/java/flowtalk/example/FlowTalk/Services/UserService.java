@@ -14,7 +14,7 @@ public interface UserService {
 
     User getUserByUserName(String userName);
 
-    User getUserByPhoneNumber(String phoneNumber);
+    User getUserByEmail(String phoneNumber);
 
     Boolean updateProfile(UserUpdateRequest userUpdateRequest);
 

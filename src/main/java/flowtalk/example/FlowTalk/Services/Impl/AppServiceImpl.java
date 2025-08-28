@@ -22,22 +22,21 @@ public class AppServiceImpl implements AppService {
             return false;
         }
     }
-
     @Override
     public String login(LoginRequest loginRequest) {
-        String MOBILE_NUMBER_REGEX = "^[1-9][0-9]{9}$";
-        if(loginRequest.getUserNameOrPhone().matches(MOBILE_NUMBER_REGEX)){
-            User user = userService.getUserByPhoneNumber(loginRequest.getUserNameOrPhone());
+        String EMAIL_REGEX = "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$";
+        if(loginRequest.getUserNameOrEmail().matches(EMAIL_REGEX)){
+            User user = userService.getUserByEmail(loginRequest.getUserNameOrEmail());
             if(user == null){
-                throw new ApplicationException("Phone Number not found");
+                throw new ApplicationException("E-mail Number not found");
             }
             if(user.getPassword().equals(loginRequest.getPassword())){
                 return user.getUserId();
             }else {
-                throw new ApplicationException("Phone number or Password not match");
+                throw new ApplicationException("E-mail or Password not match");
             }
         }else {
-            User user = userService.getUserByUserName(loginRequest.getUserNameOrPhone());
+            User user = userService.getUserByUserName(loginRequest.getUserNameOrEmail());
             if(user == null){
                 throw new ApplicationException("UserName Not found");
             }

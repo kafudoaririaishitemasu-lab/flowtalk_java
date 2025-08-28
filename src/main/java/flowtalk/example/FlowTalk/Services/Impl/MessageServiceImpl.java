@@ -13,6 +13,8 @@ import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
 import java.util.List;
 
 @Service
@@ -45,9 +47,9 @@ public class MessageServiceImpl implements MessageService {
         message.setChatId(messageCreateRequest.getChatId());
         message.setSenderId(messageCreateRequest.getSenderId());
         message.setReceiverId(messageCreateRequest.getReceiverId());
-        message.setContent(messageCreateRequest.getContent());
-        message.setSendingTime(messageCreateRequest.getSendingTime());
-        message.setSendingDate(messageCreateRequest.getSendingDate());
+        message.setContent(messageCreateRequest.getContent().trim());
+        message.setSendingTime(LocalTime.now());
+        message.setSendingDate(LocalDate.now());
         message.setHasSeen(false);
         message.setHasDelete(false);
         return message;
@@ -55,8 +57,7 @@ public class MessageServiceImpl implements MessageService {
 
     @Override
     public List<Message> getMessageOfChat(String chatId, int page, int size) {
-
-        PageRequest pageable = PageRequest.of(page, size, Sort.by(Sort.Order.desc("date"), Sort.Order.desc("time")));
+        PageRequest pageable = PageRequest.of(page, size, Sort.by(Sort.Order.desc("sendingDate"), Sort.Order.desc("sendingTime")));
         Page<Message> messages = messageRepository.findMessageByChatId(chatId, pageable);
 
         return messages.getContent();
